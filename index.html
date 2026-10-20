@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almanac — A Year in Light and Shadow</title>
+<meta name="description" content="A field almanac for sun times, moon phases, daylight curves, personal notes, and the sky events of the year.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><i></i></span>
+      <div>
+        <strong>Almanac</strong>
+        <small>A field companion</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="location-picker">Observing from
+        <select id="location"></select>
+      </label>
+      <button id="export-journal" class="outline" type="button">Export journal</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-year" id="hero-year">2026</div>
+    <div class="hero-copy">
+      <p class="eyebrow">Observer's edition</p>
+      <h1>A year in <em>light</em><br>&amp; shadow.</h1>
+      <p>Sun times, moon phases, and a quiet place for what you notice. Every calculation happens in your browser.</p>
+    </div>
+    <div class="hero-meta">
+      <span id="hemisphere">Northern hemisphere</span>
+      <span id="coordinates">51.507° N · 0.128° W</span>
+      <span id="tz-label">Europe/London</span>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <aside class="rail left-rail">
+      <section class="card sky-card">
+        <div class="card-head"><span>Sky clock</span><span id="sky-state">Daylight</span></div>
+        <div class="sky" id="sky">
+          <svg class="arc" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M18 112 Q 150 4 282 112" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity=".35"/>
+          </svg>
+          <span class="horizon"></span>
+          <span class="sky-sun" id="sky-sun"></span>
+          <span class="arc-label rise" id="rise-label">06:00</span>
+          <span class="arc-label set" id="set-label">18:00</span>
+        </div>
+        <label class="field">Local time <output id="sky-output">12:00</output>
+          <input type="range" id="sky-time" min="0" max="24" step="0.25" value="12">
+        </label>
+        <div class="sky-times">
+          <span>Rise <strong id="sky-sunrise">—</strong></span>
+          <span>Set <strong id="sky-sunset">—</strong></span>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="card-head"><span>Daylight curve</span><span id="chart-year">2026</span></div>
+        <div class="daylight-chart" id="daylight-chart"></div>
+        <p class="hint">Click the curve to jump to a day.</p>
+      </section>
+
+      <section class="card events-card">
+        <div class="card-head"><span>Sky diary</span><span id="events-year">2026</span></div>
+        <div class="events-list" id="events-list"></div>
+      </section>
+    </aside>
+
+    <section class="calendar-card">
+      <div class="calendar-head">
+        <div>
+          <p class="eyebrow">Field calendar</p>
+          <h2 id="month-title">October 2026</h2>
+        </div>
+        <div class="calendar-nav">
+          <button id="prev-month" type="button" aria-label="Previous month">←</button>
+          <button id="today-button" type="button">Today</button>
+          <button id="next-month" type="button" aria-label="Next month">→</button>
+        </div>
+      </div>
+      <div class="weekdays" aria-hidden="true">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+      <div class="calendar-foot">
+        <span id="month-summary">31 days · 9h 54m average daylight</span>
+        <span class="legend"><i class="legend-dot"></i> moon phase <i class="legend-bar"></i> daylight</span>
+      </div>
+    </section>
+
+    <aside class="rail right-rail">
+      <section class="card detail-card">
+        <div class="card-head"><span>Selected day</span><button id="mark-date" class="star-button" type="button">☆ Mark</button></div>
+        <p class="selected-weekday" id="selected-weekday">Tuesday</p>
+        <h2 id="selected-date">20 October 2026</h2>
+        <div class="selected-moon">
+          <div class="moon-large" id="selected-moon-icon"></div>
+          <div>
+            <strong id="phase-name">Waxing crescent</strong>
+            <span id="moon-meta">22% lit · 8.6 days old</span>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div><span>Sunrise</span><strong id="sunrise">07:41</strong></div>
+          <div><span>Sunset</span><strong id="sunset">18:02</strong></div>
+          <div><span>Daylight</span><strong id="daylight">10h 21m</strong></div>
+          <div><span>Change</span><strong id="daylight-change">−4m</strong></div>
+        </div>
+        <div class="day-meta">
+          <span id="season">Autumn</span>
+          <span id="day-number">Day 293 of 365</span>
+        </div>
+      </section>
+
+      <section class="card note-card">
+        <div class="card-head"><span>Field note</span><span id="save-status">Saved locally</span></div>
+        <textarea id="note" placeholder="What did you notice today?"></textarea>
+        <div class="note-foot"><span id="note-chars">0 characters</span><button id="clear-note" type="button">Clear</button></div>
+      </section>
+
+      <section class="card saved-card">
+        <div class="card-head"><span>Marked days</span><span id="saved-count">0</span></div>
+        <div class="saved-list" id="saved-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Almanac / computed from your latitude, the local date, and a little astronomy.</span>
+    <span id="footer-note"></span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
