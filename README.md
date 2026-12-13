@@ -4,6 +4,14 @@ A field almanac for sun times, moon phases, daylight curves, personal notes and 
 
 **Live demo:** https://ayo-2010.github.io/almanac/
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Features
 
 - Sun times, daylight length, seasonal markers and day-of-year details for eight locations
